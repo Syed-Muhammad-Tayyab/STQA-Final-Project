@@ -1,0 +1,531 @@
+{
+  "browser": "Chromium 159.0.8154.112",
+  "versions": {
+    "project": [
+      {
+        "id": "TC-01",
+        "requirement": "Menu shows dishes, prices and availability",
+        "data": "None",
+        "expected": "6 dishes, 1 sold out",
+        "actual": "6 dishes, 1 sold out",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-01.jpg"
+      },
+      {
+        "id": "TC-02",
+        "requirement": "Search by name",
+        "data": "'  TACO '",
+        "expected": "1 dish found",
+        "actual": "1 dish found",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-02.jpg"
+      },
+      {
+        "id": "TC-03",
+        "requirement": "Search with no match",
+        "data": "'sushi'",
+        "expected": "No matching food found.",
+        "actual": "No matching food found.",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-03.jpg"
+      },
+      {
+        "id": "TC-04",
+        "requirement": "Unavailable food cannot be added",
+        "data": "'veggie'",
+        "expected": "Sold out, disabled",
+        "actual": "Sold out, disabled",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-04.jpg"
+      },
+      {
+        "id": "TC-05",
+        "requirement": "Checkout needs a login (path P1)",
+        "data": "Bag: 1 item",
+        "expected": "Please log in before placing an order.",
+        "actual": "Please log in before placing an order.",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-05.jpg"
+      },
+      {
+        "id": "TC-06",
+        "requirement": "Wrong password is rejected",
+        "data": "syed@crave.example / wrong123",
+        "expected": "Invalid email or password.",
+        "actual": "Invalid email or password.",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-06.jpg"
+      },
+      {
+        "id": "TC-07",
+        "requirement": "Age and password below minimum are rejected",
+        "data": "Age 17, password length 7",
+        "expected": "Age must be a whole number from 18 to 60. Password must be 8 to 20 characters.",
+        "actual": "Age must be a whole number from 18 to 60. Password must be 8 to 20 characters.",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-07.jpg"
+      },
+      {
+        "id": "TC-08",
+        "requirement": "Age and password above maximum are rejected",
+        "data": "Age 61, password length 21",
+        "expected": "Age must be a whole number from 18 to 60. Password must be 8 to 20 characters.",
+        "actual": "Age must be a whole number from 18 to 60. Password must be 8 to 20 characters.",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-08.jpg"
+      },
+      {
+        "id": "TC-09",
+        "requirement": "Age and password at minimum are accepted",
+        "data": "Age 18, password length 8",
+        "expected": "Welcome, Test User.",
+        "actual": "Welcome, Test User.",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-09.jpg"
+      },
+      {
+        "id": "TC-10",
+        "requirement": "Demo login is accepted",
+        "data": "syed@crave.example / Crave@123",
+        "expected": "Welcome, Syed Tayyab.",
+        "actual": "Welcome, Syed Tayyab.",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-10.jpg"
+      },
+      {
+        "id": "TC-11",
+        "requirement": "Checkout needs food in the bag (path P2)",
+        "data": "Bag: 0 items",
+        "expected": "Your bag is empty. Add food first.",
+        "actual": "Your bag is empty. Add food first.",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-11.jpg"
+      },
+      {
+        "id": "TC-12",
+        "requirement": "Discount rule R1",
+        "data": "CRAVE10, member yes",
+        "expected": "Rs. 1,200 / Rs. 180 / Rs. 1,020",
+        "actual": "Rs. 1,200 / Rs. 180 / Rs. 1,020",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-12.jpg"
+      },
+      {
+        "id": "TC-13",
+        "requirement": "Discount rule R2",
+        "data": "CRAVE10, member no",
+        "expected": "Rs. 1,200 / Rs. 120 / Rs. 1,080",
+        "actual": "Rs. 1,200 / Rs. 120 / Rs. 1,080",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-13.jpg"
+      },
+      {
+        "id": "TC-14",
+        "requirement": "Discount rule R3",
+        "data": "CRAVE10, member yes",
+        "expected": "Rs. 800 / Rs. 40 / Rs. 760",
+        "actual": "Rs. 800 / Rs. 40 / Rs. 760",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-14.jpg"
+      },
+      {
+        "id": "TC-15",
+        "requirement": "Discount rule R4",
+        "data": "CRAVE10, member no",
+        "expected": "Rs. 800 / Rs. 0 / Rs. 800",
+        "actual": "Rs. 800 / Rs. 0 / Rs. 800",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-15.jpg"
+      },
+      {
+        "id": "TC-16",
+        "requirement": "Discount rule R5",
+        "data": "INVALID, member yes",
+        "expected": "Rs. 1,200 / Rs. 60 / Rs. 1,140",
+        "actual": "Rs. 1,200 / Rs. 60 / Rs. 1,140",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-16.jpg"
+      },
+      {
+        "id": "TC-17",
+        "requirement": "Discount rule R6",
+        "data": "INVALID, member no",
+        "expected": "Rs. 1,200 / Rs. 0 / Rs. 1,200",
+        "actual": "Rs. 1,200 / Rs. 0 / Rs. 1,200",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-17.jpg"
+      },
+      {
+        "id": "TC-18",
+        "requirement": "Discount rule R7",
+        "data": "INVALID, member yes",
+        "expected": "Rs. 800 / Rs. 40 / Rs. 760",
+        "actual": "Rs. 800 / Rs. 40 / Rs. 760",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-18.jpg"
+      },
+      {
+        "id": "TC-19",
+        "requirement": "Discount rule R8",
+        "data": "INVALID, member no",
+        "expected": "Rs. 800 / Rs. 0 / Rs. 800",
+        "actual": "Rs. 800 / Rs. 0 / Rs. 800",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-19.jpg"
+      },
+      {
+        "id": "TC-20",
+        "requirement": "Quantity stops at 10",
+        "data": "Add to cart pressed 12 times",
+        "expected": "10",
+        "actual": "10",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-20.jpg"
+      },
+      {
+        "id": "TC-21",
+        "requirement": "Order is created (path P3)",
+        "data": "1 Pepperoni Slice",
+        "expected": "CR-1001 Pending Rs. 450",
+        "actual": "CR-1001 Pending Rs. 450",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-21.jpg"
+      },
+      {
+        "id": "TC-22",
+        "requirement": "Pending order can be cancelled",
+        "data": "CR-1001 Pending",
+        "expected": "Cancelled",
+        "actual": "Cancelled",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-22.jpg"
+      },
+      {
+        "id": "TC-23",
+        "requirement": "Confirmed order can still be cancelled",
+        "data": "CR-1001 Confirmed",
+        "expected": "Cancelled",
+        "actual": "Cancelled",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-23.jpg"
+      },
+      {
+        "id": "TC-24",
+        "requirement": "Delivered order cannot be cancelled",
+        "data": "CR-1001 Delivered",
+        "expected": "Delivered, no actions left",
+        "actual": "Delivered, no actions left",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-24.jpg"
+      },
+      {
+        "id": "TC-25",
+        "requirement": "Edited saved price is ignored",
+        "data": "Saved price changed to 1",
+        "expected": "Rs. 800",
+        "actual": "Rs. 800",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-25.jpg"
+      },
+      {
+        "id": "TC-26",
+        "requirement": "Damaged saved bag does not crash the page",
+        "data": "'{broken'",
+        "expected": "0 items, 0 errors",
+        "actual": "0 items, 0 errors",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-26.jpg"
+      },
+      {
+        "id": "TC-27",
+        "requirement": "Subscribe checks the email",
+        "data": "'abc@'",
+        "expected": "Please enter a valid email address. (abc@ kept)",
+        "actual": "Please enter a valid email address. (abc@ kept)",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-27.jpg"
+      },
+      {
+        "id": "TC-28",
+        "requirement": "Closed bag cannot take keyboard focus",
+        "data": "None",
+        "expected": "not focused",
+        "actual": "not focused",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-28.jpg"
+      },
+      {
+        "id": "TC-29",
+        "requirement": "Page fits a phone screen",
+        "data": "390 x 844",
+        "expected": "no sideways scroll",
+        "actual": "no sideways scroll",
+        "status": "PASS",
+        "screenshot": "results/screenshots/project/TC-29.jpg"
+      }
+    ],
+    "with-bugs": [
+      {
+        "id": "TC-01",
+        "requirement": "Menu shows dishes, prices and availability",
+        "data": "None",
+        "expected": "6 dishes, 1 sold out",
+        "actual": "6 dishes, 1 sold out",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-01.jpg"
+      },
+      {
+        "id": "TC-02",
+        "requirement": "Search by name",
+        "data": "'  TACO '",
+        "expected": "1 dish found",
+        "actual": "1 dish found",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-02.jpg"
+      },
+      {
+        "id": "TC-03",
+        "requirement": "Search with no match",
+        "data": "'sushi'",
+        "expected": "No matching food found.",
+        "actual": "No matching food found.",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-03.jpg"
+      },
+      {
+        "id": "TC-04",
+        "requirement": "Unavailable food cannot be added",
+        "data": "'veggie'",
+        "expected": "Sold out, disabled",
+        "actual": "Sold out, disabled",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-04.jpg"
+      },
+      {
+        "id": "TC-05",
+        "requirement": "Checkout needs a login (path P1)",
+        "data": "Bag: 1 item",
+        "expected": "Please log in before placing an order.",
+        "actual": "Please log in before placing an order.",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-05.jpg"
+      },
+      {
+        "id": "TC-06",
+        "requirement": "Wrong password is rejected",
+        "data": "syed@crave.example / wrong123",
+        "expected": "Invalid email or password.",
+        "actual": "Invalid email or password.",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-06.jpg"
+      },
+      {
+        "id": "TC-07",
+        "requirement": "Age and password below minimum are rejected",
+        "data": "Age 17, password length 7",
+        "expected": "Age must be a whole number from 18 to 60. Password must be 8 to 20 characters.",
+        "actual": "Age must be a whole number from 18 to 60. Password must be 8 to 20 characters.",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-07.jpg"
+      },
+      {
+        "id": "TC-08",
+        "requirement": "Age and password above maximum are rejected",
+        "data": "Age 61, password length 21",
+        "expected": "Age must be a whole number from 18 to 60. Password must be 8 to 20 characters.",
+        "actual": "Age must be a whole number from 18 to 60. Password must be 8 to 20 characters.",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-08.jpg"
+      },
+      {
+        "id": "TC-09",
+        "requirement": "Age and password at minimum are accepted",
+        "data": "Age 18, password length 8",
+        "expected": "Welcome, Test User.",
+        "actual": "Age must be a whole number from 18 to 60.",
+        "status": "FAIL",
+        "screenshot": "results/screenshots/with-bugs/TC-09.jpg"
+      },
+      {
+        "id": "TC-10",
+        "requirement": "Demo login is accepted",
+        "data": "syed@crave.example / Crave@123",
+        "expected": "Welcome, Syed Tayyab.",
+        "actual": "Welcome, Syed Tayyab.",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-10.jpg"
+      },
+      {
+        "id": "TC-11",
+        "requirement": "Checkout needs food in the bag (path P2)",
+        "data": "Bag: 0 items",
+        "expected": "Your bag is empty. Add food first.",
+        "actual": "Order placed for Rs. 0",
+        "status": "FAIL",
+        "screenshot": "results/screenshots/with-bugs/TC-11.jpg"
+      },
+      {
+        "id": "TC-12",
+        "requirement": "Discount rule R1",
+        "data": "CRAVE10, member yes",
+        "expected": "Rs. 1,200 / Rs. 180 / Rs. 1,020",
+        "actual": "Rs. 1,200 / Rs. 120 / Rs. 1,080",
+        "status": "FAIL",
+        "screenshot": "results/screenshots/with-bugs/TC-12.jpg"
+      },
+      {
+        "id": "TC-13",
+        "requirement": "Discount rule R2",
+        "data": "CRAVE10, member no",
+        "expected": "Rs. 1,200 / Rs. 120 / Rs. 1,080",
+        "actual": "Rs. 1,200 / Rs. 120 / Rs. 1,080",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-13.jpg"
+      },
+      {
+        "id": "TC-14",
+        "requirement": "Discount rule R3",
+        "data": "CRAVE10, member yes",
+        "expected": "Rs. 800 / Rs. 40 / Rs. 760",
+        "actual": "Rs. 800 / Rs. 40 / Rs. 760",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-14.jpg"
+      },
+      {
+        "id": "TC-15",
+        "requirement": "Discount rule R4",
+        "data": "CRAVE10, member no",
+        "expected": "Rs. 800 / Rs. 0 / Rs. 800",
+        "actual": "Rs. 800 / Rs. 0 / Rs. 800",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-15.jpg"
+      },
+      {
+        "id": "TC-16",
+        "requirement": "Discount rule R5",
+        "data": "INVALID, member yes",
+        "expected": "Rs. 1,200 / Rs. 60 / Rs. 1,140",
+        "actual": "Rs. 1,200 / Rs. 60 / Rs. 1,140",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-16.jpg"
+      },
+      {
+        "id": "TC-17",
+        "requirement": "Discount rule R6",
+        "data": "INVALID, member no",
+        "expected": "Rs. 1,200 / Rs. 0 / Rs. 1,200",
+        "actual": "Rs. 1,200 / Rs. 0 / Rs. 1,200",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-17.jpg"
+      },
+      {
+        "id": "TC-18",
+        "requirement": "Discount rule R7",
+        "data": "INVALID, member yes",
+        "expected": "Rs. 800 / Rs. 40 / Rs. 760",
+        "actual": "Rs. 800 / Rs. 40 / Rs. 760",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-18.jpg"
+      },
+      {
+        "id": "TC-19",
+        "requirement": "Discount rule R8",
+        "data": "INVALID, member no",
+        "expected": "Rs. 800 / Rs. 0 / Rs. 800",
+        "actual": "Rs. 800 / Rs. 0 / Rs. 800",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-19.jpg"
+      },
+      {
+        "id": "TC-20",
+        "requirement": "Quantity stops at 10",
+        "data": "Add to cart pressed 12 times",
+        "expected": "10",
+        "actual": "10",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-20.jpg"
+      },
+      {
+        "id": "TC-21",
+        "requirement": "Order is created (path P3)",
+        "data": "1 Pepperoni Slice",
+        "expected": "CR-1001 Pending Rs. 450",
+        "actual": "CR-1001 Pending Rs. 450",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-21.jpg"
+      },
+      {
+        "id": "TC-22",
+        "requirement": "Pending order can be cancelled",
+        "data": "CR-1001 Pending",
+        "expected": "Cancelled",
+        "actual": "Cancelled",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-22.jpg"
+      },
+      {
+        "id": "TC-23",
+        "requirement": "Confirmed order can still be cancelled",
+        "data": "CR-1001 Confirmed",
+        "expected": "Cancelled",
+        "actual": "Cancelled",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-23.jpg"
+      },
+      {
+        "id": "TC-24",
+        "requirement": "Delivered order cannot be cancelled",
+        "data": "CR-1001 Delivered",
+        "expected": "Delivered, no actions left",
+        "actual": "Delivered, \"Cancel order\" offered",
+        "status": "FAIL",
+        "screenshot": "results/screenshots/with-bugs/TC-24.jpg"
+      },
+      {
+        "id": "TC-25",
+        "requirement": "Edited saved price is ignored",
+        "data": "Saved price changed to 1",
+        "expected": "Rs. 800",
+        "actual": "Rs. 800",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-25.jpg"
+      },
+      {
+        "id": "TC-26",
+        "requirement": "Damaged saved bag does not crash the page",
+        "data": "'{broken'",
+        "expected": "0 items, 0 errors",
+        "actual": "0 items, 0 errors",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-26.jpg"
+      },
+      {
+        "id": "TC-27",
+        "requirement": "Subscribe checks the email",
+        "data": "'abc@'",
+        "expected": "Please enter a valid email address. (abc@ kept)",
+        "actual": "Nothing happened",
+        "status": "FAIL",
+        "screenshot": "results/screenshots/with-bugs/TC-27.jpg"
+      },
+      {
+        "id": "TC-28",
+        "requirement": "Closed bag cannot take keyboard focus",
+        "data": "None",
+        "expected": "not focused",
+        "actual": "not focused",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-28.jpg"
+      },
+      {
+        "id": "TC-29",
+        "requirement": "Page fits a phone screen",
+        "data": "390 x 844",
+        "expected": "no sideways scroll",
+        "actual": "no sideways scroll",
+        "status": "PASS",
+        "screenshot": "results/screenshots/with-bugs/TC-29.jpg"
+      }
+    ]
+  }
+}

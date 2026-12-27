@@ -1,0 +1,57 @@
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test both versions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Static analysis
+        run: npm run lint
+      - name: Unit tests and coverage (Project)
+        run: npm run test:coverage
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser tests (both versions)
+        run: npm run test:browser
+      - name: Check that every planted bug is found
+        run: npm run verify
+      - name: Bundle the site with fresh results
+        run: |
+          mkdir _site
+          cp -r index.html css js assets project with-bugs results _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
+      - id: deployment
+        uses: actions/deploy-pages@v5

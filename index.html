@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STQA Final Project | Syed Muhammad Tayyab</title>
+<meta name="description" content="One food-ordering app in two versions: a tested Project and a version With Bugs, checked by the same automated tests.">
+<link rel="icon" href="assets/img/burger.webp">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+<header class="top">
+  <h1>STQA Final Project</h1>
+  <a href="#results">Test results</a>
+</header>
+
+<main>
+  <nav class="split" aria-label="Choose a version">
+    <a class="half ok" href="project/index.html">
+      <span class="art" aria-hidden="true"><img src="assets/img/burger.webp" alt=""></span>
+      <span class="word">Project</span>
+      <span class="say">The finished food-ordering site.</span>
+      <span class="score" data-score="project"></span>
+      <span class="go">Open Project</span>
+    </a>
+    <a class="half bad" href="with-bugs/index.html">
+      <span class="art" aria-hidden="true"><img src="assets/img/burger.webp" alt=""><img src="assets/img/burger.webp" alt=""><img src="assets/img/burger.webp" alt=""></span>
+      <span class="word">With Bugs</span>
+      <span class="say">The same site with five planted bugs. Can you find them?</span>
+      <span class="score" data-score="with-bugs"></span>
+      <span class="go">Open With Bugs</span>
+    </a>
+  </nav>
+
+  <section class="results" id="results">
+    <h2>Same tests, two results</h2>
+    <p class="lead">Every push to GitHub runs all the tests on both versions and rebuilds this page.</p>
+    <div class="scroll"><table id="totals"></table></div>
+
+    <details class="answers">
+      <summary>Show the five bugs</summary>
+      <div id="bugs"></div>
+    </details>
+
+    <h2>Browser test cases</h2>
+    <div class="scroll"><table id="cases"></table></div>
+  </section>
+</main>
+
+<footer>Developed by <a href="https://syed-m-tayyab-portfolio.netlify.app/" target="_blank" rel="noopener">Syed Muhammad Tayyab</a></footer>
+<script src="results/results.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

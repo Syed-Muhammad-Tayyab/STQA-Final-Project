@@ -1,0 +1,67 @@
+[
+  {
+    "id": "WB-01",
+    "title": "Age 18 is rejected",
+    "technique": "Boundary value analysis",
+    "severity": "High",
+    "file": "with-bugs/js/app.js",
+    "function": "validateAge",
+    "wrong": "n > MIN_AGE",
+    "right": "n >= MIN_AGE",
+    "steps": "Create an account with age 18",
+    "unit": ["age boundary 18 gives true"],
+    "browser": ["TC-09"]
+  },
+  {
+    "id": "WB-02",
+    "title": "Members lose their 5% when they use a coupon",
+    "technique": "Decision table",
+    "severity": "High",
+    "file": "with-bugs/js/app.js",
+    "function": "calculateDiscount",
+    "wrong": "else if (isMember)",
+    "right": "if (isMember)",
+    "steps": "Add 2 Loaded Dogs, apply CRAVE10 and tick member",
+    "unit": ["R1: subtotal 1200, coupon CRAVE10, member true"],
+    "browser": ["TC-12"]
+  },
+  {
+    "id": "WB-03",
+    "title": "An empty bag can be ordered",
+    "technique": "Basis path testing",
+    "severity": "High",
+    "file": "with-bugs/js/app.js",
+    "function": "canPlaceOrder",
+    "wrong": "cartCount < 0",
+    "right": "cartCount <= 0",
+    "steps": "Log in and press Place order with an empty bag",
+    "unit": ["P2: logged in true with 0 items gives EMPTY_CART"],
+    "browser": ["TC-11"]
+  },
+  {
+    "id": "WB-04",
+    "title": "A delivered order can be cancelled",
+    "technique": "State transition testing",
+    "severity": "Medium",
+    "file": "with-bugs/js/app.js",
+    "function": "getOrderStatusTransition",
+    "wrong": "Delivered: { cancel: \"Cancelled\" }",
+    "right": "Delivered: {}",
+    "steps": "Place an order, then confirm, ship and deliver it",
+    "unit": ["Delivered + cancel gives Invalid"],
+    "browser": ["TC-24"]
+  },
+  {
+    "id": "WB-05",
+    "title": "The Subscribe button cannot be clicked",
+    "technique": "Browser testing",
+    "severity": "Medium",
+    "file": "with-bugs/css/style.css",
+    "function": ".ghost",
+    "wrong": "pointer-events rule is missing",
+    "right": ".ghost { pointer-events: none; }",
+    "steps": "Click Subscribe in the footer",
+    "unit": [],
+    "browser": ["TC-27"]
+  }
+]

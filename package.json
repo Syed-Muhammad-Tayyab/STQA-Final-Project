@@ -1,0 +1,23 @@
+{
+  "name": "stqa-final-project",
+  "version": "2.0.0",
+  "private": true,
+  "description": "STQA Final Project: one food-ordering app in two versions, Project and With Bugs, by Syed Muhammad Tayyab",
+  "author": "Syed Muhammad Tayyab",
+  "license": "MIT",
+  "scripts": {
+    "test": "node scripts/unit.js project",
+    "test:bugs": "node scripts/unit.js with-bugs",
+    "test:coverage": "node scripts/unit.js project --coverage",
+    "test:browser": "node tests/browser/checks.js",
+    "lint": "eslint .",
+    "verify": "node scripts/verify.js",
+    "all": "npm run lint && npm run test:coverage && npm run test:browser && npm run verify"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "globals": "^15.15.0",
+    "jest": "^29.7.0",
+    "playwright": "^1.63.0"
+  }
+}

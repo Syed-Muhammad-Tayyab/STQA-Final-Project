@@ -1,0 +1,76 @@
+/* STQA Final Project landing page. Developed by Syed Muhammad Tayyab */
+@font-face{font-family:Anton;font-display:swap;src:url(../assets/fonts/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(../assets/fonts/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(../assets/fonts/poppins-latin-600-normal.woff2) format("woff2")}
+:root{--green:#14702f;--green-hi:#1d8a3c;--red:#b80f17;--red-hi:#d3141d;--yellow:#ffc72c;--ink:#151515;--paper:#f4f2ee}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.55 Poppins,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--yellow);outline-offset:-4px}
+.top{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px clamp(18px,3vw,44px);color:#fff}
+.top h1{font:400 clamp(22px,2.2vw,30px)/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.top a{font-weight:600;font-size:15px;text-underline-offset:4px}
+
+/* the two choices */
+.split{display:flex;min-height:100vh;min-height:100svh}
+.half{position:relative;isolation:isolate;overflow:hidden;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:100px 24px clamp(34px,6vh,64px);color:#fff;text-align:center;text-decoration:none;transition:flex-grow .6s cubic-bezier(.77,0,.18,1)}
+.half::before{content:"";position:absolute;inset:-60%;z-index:-2;background:repeating-conic-gradient(rgba(255,255,255,.08) 0 5deg,transparent 5deg 12deg)}
+.ok{background:var(--green-hi)}
+.bad{background:var(--red-hi)}
+.word{font:400 clamp(64px,10vw,168px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap}
+.say{font-size:clamp(16px,1.3vw,19px);max-width:30ch;min-height:3.1em}
+.score{font-weight:600;min-height:1.6em}
+.go{background:#fff;border-radius:99px;font-weight:600;font-size:17px;padding:14px 30px;margin-top:6px;transition:transform .25s}
+.ok .go{color:var(--green)}
+.bad .go{color:var(--red)}
+.art{position:relative;width:min(300px,30vh,52vw);aspect-ratio:1;flex-shrink:1;margin-bottom:-14px;filter:drop-shadow(0 26px 24px rgba(0,0,0,.35));transition:transform .5s}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+/* the broken burger: three slices of the same picture, pushed out of line */
+.bad .art img{transition:transform .35s}
+.bad .art img:nth-child(1){clip-path:inset(0 0 64% 0);transform:translateX(-9%)}
+.bad .art img:nth-child(2){clip-path:inset(36% 0 36% 0);transform:translateX(10%)}
+.bad .art img:nth-child(3){clip-path:inset(64% 0 0 0);transform:translateX(-4%)}
+@media (hover:hover) and (min-width:761px){
+  .half:hover{flex-grow:1.18}
+  .half:hover .go{transform:scale(1.06)}
+  .ok:hover .art{transform:scale(1.06)}
+  .bad:hover .art img:nth-child(1){transform:translateX(12%)}
+  .bad:hover .art img:nth-child(2){transform:translateX(-13%)}
+  .bad:hover .art img:nth-child(3){transform:translateX(8%)}
+}
+
+/* results */
+.results{max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,110px) clamp(18px,3vw,44px)}
+.results h2{font:400 clamp(38px,5vw,68px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin-bottom:16px}
+.lead{max-width:60ch;margin-bottom:28px}
+.scroll{overflow-x:auto;margin-bottom:44px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid #ddd8ce}
+thead th{background:var(--ink);color:#fff;font-weight:600}
+td a{text-underline-offset:3px}
+.pass{color:var(--green);font-weight:600}
+.fail{color:var(--red);font-weight:600}
+#cases{min-width:760px}
+#cases td:first-child{white-space:nowrap}
+.answers{margin-bottom:60px}
+.answers summary{display:inline-block;cursor:pointer;background:var(--red);color:#fff;font-weight:600;border-radius:99px;padding:13px 26px;list-style:none}
+.answers summary::-webkit-details-marker{display:none}
+.bug{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid #cfc9bd}
+.bug h3{font-size:20px;line-height:1.35;margin-bottom:8px}
+.bug p{margin-bottom:8px}
+.bug code{background:#fff;padding:2px 7px;border-radius:5px;font-size:14px;overflow-wrap:anywhere}
+.bug img{width:100%;border-radius:10px;display:block}
+footer{background:var(--ink);color:#fff;text-align:center;padding:30px 18px}
+footer a{color:var(--yellow);font-weight:600;text-underline-offset:4px}
+@media (max-width:760px){
+  .split{flex-direction:column}
+  .half{min-height:50svh;padding:64px 18px 26px;gap:7px}
+  .bad{padding-top:22px}
+  .art{width:min(120px,16svh);margin-bottom:-6px}
+  .word{font-size:clamp(54px,17vw,92px)}
+  .say{min-height:0}
+  .go{padding:11px 24px;font-size:16px}
+  .bug{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}

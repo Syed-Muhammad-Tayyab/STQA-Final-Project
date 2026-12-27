@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-version="project">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRAVE. Project | STQA Final Project</title>
+<!-- Developed by Syed Muhammad Tayyab -->
+<link rel="icon" href="../assets/img/burger.webp">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <a class="logo" href="#home" aria-label="CRAVE home">CRAVE<span>.</span></a>
+  <a class="ver" href="../index.html" title="Back to both versions">Project</a>
+  <nav class="nav" id="nav">
+    <a class="l" href="#home">Home</a>
+    <a class="l" href="#menu">Menu</a>
+    <a class="l" href="#combos">Combos</a>
+    <a class="l" href="#account" id="navAccount">Account</a>
+    <a class="l" href="#orders">My Orders</a>
+    <a class="l" href="#about">About Us</a>
+  </nav>
+  <div class="hr">
+    <button class="cartb" id="cartBtn" aria-label="Open cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg><i id="cartCount">0</i></button>
+    <a class="pill y" href="#menu">Order Now</a>
+    <button class="burger-m" id="menuT" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<!-- ============ HERO SLIDER ============ -->
+<section class="hero" id="home" aria-roledescription="carousel" aria-label="Featured food">
+  <div class="stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="cp" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text font-family="Poppins" font-weight="700" font-size="9.4" fill="currentColor" letter-spacing="2.2"><textPath href="#cp">• STREET FOOD • MADE FRESH • SINCE 2019 </textPath></text></svg><b>C.</b></div>
+  <div id="slides"></div>
+  <div class="ctr"><div class="ring"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" stroke="rgba(255,255,255,.25)"/><circle class="pg" id="pg" cx="27" cy="27" r="25"/></svg><span id="num">01</span></div><span class="tot">/ 05</span><button class="pause" id="pause" aria-label="Pause slideshow"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" id="pIco"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg></button></div>
+  <div class="thumbs" id="thumbs"></div>
+  <div class="arr"><button id="prev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button><button id="next" aria-label="Next"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</section>
+
+<!-- ============ PICK YOUR CRAVING ============ -->
+<section class="menu" id="menu">
+  <div class="mhead">
+    <h2 class="disp">Pick your<br>craving.</h2>
+    <div class="mside">
+      <p>Street-food legends, cooked to order and stacked with flavour. Pick your quantity and drop it straight into your bag.</p>
+      <label class="srch"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="searchInput" type="search" placeholder="Search the menu" aria-label="Search the menu"></label>
+      <span id="searchMessage" role="status"></span>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ============ COMBO DROPS ============ -->
+<section class="combos" id="combos">
+  <div class="tapes" aria-hidden="true">
+    <div class="tape b"><div class="trk" id="tb"></div></div>
+    <div class="tape a"><div class="trk" id="ta"></div></div>
+  </div>
+  <div class="chead">
+    <h2 class="disp">Combo drops</h2>
+    <p>Bigger appetite? Our combos pair the crowd favourites and save you up to Rs. 560 on every order.</p>
+  </div>
+  <div class="cgrid" id="cgrid"></div>
+  <div class="box">
+    <div class="boxin cc-r" id="ubox">
+      <span class="wm" aria-hidden="true">BOX</span>
+      <div class="tx">
+        <span class="badge">Feeds 3–4</span>
+        <h3 class="disp">Ultimate<br>cravings box</h3>
+        <p class="inc">Berry Bliss Pancakes • The Ultimate Loaded Dog • Cheesy Pepperoni Slice • Mexican Crunch Taco • The Crispy King</p>
+        <div class="pp"><b>Rs. 2,490</b><s>Rs. 3,050</s></div>
+        <button class="pill y" style="margin-top:18px" data-add="box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>Order combo</button>
+      </div>
+      <div class="spread" aria-hidden="true">
+        <img src="../assets/img/pancakes.webp" alt="" style="width:30%;left:0;bottom:12%">
+        <img src="../assets/img/hotdog.webp" alt="" style="width:34%;left:20%;top:8%;transform:rotate(-8deg)">
+        <img src="../assets/img/pizza.webp" alt="" style="width:20%;left:44%;bottom:6%;transform:rotate(18deg)">
+        <img src="../assets/img/taco.webp" alt="" style="width:30%;right:14%;top:12%">
+        <img src="../assets/img/burger.webp" alt="" style="width:26%;right:0;bottom:10%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACCOUNT ============ -->
+<section class="acct" id="account">
+  <div class="acin">
+    <div class="ach">
+      <h2 class="disp">Join the<br>late-night<br>queue.</h2>
+      <p>You need to be logged in before the kitchen takes your order.</p>
+      <p class="demo"><b>Demo login</b><br>syed@crave.example<br>Crave@123</p>
+    </div>
+    <form class="pan" id="loginForm" novalidate>
+      <h3 class="disp">Log in</h3>
+      <label>Email<input id="loginEmail" type="email" autocomplete="username"></label>
+      <label>Password<input id="loginPassword" type="password" autocomplete="current-password"></label>
+      <button class="pill k" id="loginBtn">Log in</button>
+      <p class="note" id="loginMessage" role="status"></p>
+    </form>
+    <form class="pan" id="registerForm" novalidate>
+      <h3 class="disp">New here?</h3>
+      <div class="two">
+        <label>Name<input id="regName" autocomplete="name"><small id="errName"></small></label>
+        <label>Age<input id="regAge" inputmode="numeric" placeholder="18 to 60"><small id="errAge"></small></label>
+      </div>
+      <label>Email<input id="regEmail" type="email" autocomplete="email"><small id="errEmail"></small></label>
+      <label>Password<input id="regPassword" type="password" placeholder="8 to 20 characters" autocomplete="new-password"><small id="errPassword"></small></label>
+      <button class="pill k" id="registerBtn">Create account</button>
+      <p class="note" id="registerMessage" role="status"></p>
+    </form>
+    <div class="pan hi" id="welcome" hidden>
+      <h3 class="disp" id="welcomeName"></h3>
+      <p>You can place an order now.</p>
+      <div class="row"><a class="pill k" href="#menu">Go to the menu</a><button class="pill ln" id="logoutBtn">Log out</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MY ORDERS ============ -->
+<section class="ords" id="orders">
+  <div class="orin">
+    <h2 class="disp">My orders</h2>
+    <div id="orderArea"></div>
+  </div>
+</section>
+
+<!-- ============ LIFE IS TOO SHORT (scroll) ============ -->
+<section class="life" id="life">
+  <div class="lstick" id="lstick">
+    <img class="lfl" data-p="-.9,-.5,-40" src="../assets/img/pancakes.webp" alt="" style="width:18vw;left:6%;top:16%">
+    <img class="lfl" data-p=".8,-.4,30" src="../assets/img/pizza.webp" alt="" style="width:11vw;right:10%;top:10%">
+    <img class="lfl" data-p="-.7,.6,25" src="../assets/img/hotdog.webp" alt="" style="width:20vw;left:12%;bottom:8%">
+    <img class="lfl" data-p=".9,.5,-25" src="../assets/img/taco.webp" alt="" style="width:19vw;right:6%;bottom:12%">
+    <img class="lfl" data-p="0,-.9,15" src="../assets/img/burger.webp" alt="" style="width:11vw;left:46%;top:2%">
+    <div class="lq" id="lq">
+      <div class="l1"><span class="w">Life</span> <span class="w">is</span> <span class="w">too</span> <span class="w">short.</span></div>
+      <div><span class="w">Eat</span> <span class="w">something</span></div>
+      <div><span class="w">amazing.</span></div>
+    </div>
+    <div class="hint"><i></i>Keep scrolling</div>
+  </div>
+</section>
+
+<!-- ============ NO SHORTCUTS ============ -->
+<section class="about" id="about">
+  <div class="ain">
+    <div>
+      <h2 class="disp">Real street food,<em>no shortcuts.</em></h2>
+      <p class="lead">CRAVE started as a late-night food truck with one griddle and a long queue. Today we still hand-batter every fillet, fold every taco to order and flip pancakes until the very last ticket.</p>
+      <div class="stats">
+        <div><b data-n="5">0</b><span>Signature legends</span></div>
+        <div><b data-n="12">0</b><span>Minutes, kitchen to door</span></div>
+        <div><b data-n="7">0</b><span>Nights a week</span></div>
+      </div>
+    </div>
+    <div class="feat" id="feat">
+      <div><h4>Cooked<br>to order</h4><p>Nothing sits under a heat lamp. Your order hits the grill the moment you tap checkout, so every bite lands hot and crisp.</p></div>
+      <div><h4>Fresh<br>every day</h4><p>Buns baked each morning, salsa chopped by hand and berries delivered daily. If it isn't fresh, it doesn't go out.</p></div>
+      <div><h4>Packed<br>to travel</h4><p>Vented boxes and sauces on the side keep crunch crunchy and syrup where it belongs, all the way to your door.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ft" id="contact">
+  <h2 class="big disp">Flavours<br>without limits.</h2>
+  <div class="fgrid">
+    <div>
+      <a class="logo" href="#home">CRAVE<span>.</span></a>
+      <p>Get first word on new drops, late-night specials and combo deals.</p>
+      <form class="sub" id="sub" novalidate>
+        <input id="email" type="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+        <button class="pill y" type="submit">Subscribe</button>
+      </form>
+      <div class="msg" id="msg" role="status"></div>
+      <div class="soc">
+        <a href="https://instagram.com" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://tiktok.com" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.4 2.3 1.9 3.8 4 4v3.1c-1.5 0-2.9-.4-4-1.2v6.6A5.5 5.5 0 1 1 11 10v3.2a2.4 2.4 0 1 0 2.3 2.4V3z"/></svg></a>
+        <a href="https://x.com" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+        <a href="https://youtube.com" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.4-1.2.4-3.8.4-3.8s0-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></a>
+      </div>
+    </div>
+    <div><h5>Explore</h5><ul><li><a href="#home">Home</a></li><li><a href="#menu">Menu</a></li><li><a href="#combos">Combos</a></li><li><a href="#account">Account</a></li><li><a href="#orders">My Orders</a></li><li><a href="#about">About Us</a></li></ul></div>
+    <div><h5>Contact</h5><ul>
+      <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+92 51 0000000</li>
+      <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>hello@crave.example</li>
+      <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Islamabad, Pakistan</li></ul></div>
+    <div><h5>Opening hours</h5><ul>
+      <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Mon–Thu · 11:00–23:00</li>
+      <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Fri–Sun · 11:00–02:00</li>
+      <li style="opacity:.75;font-size:12.5px">Delivery until 30 min before close</li></ul></div>
+  </div>
+  <div class="ghost" aria-hidden="true">CRAVE</div>
+  <div class="fbot"><span>Developed by <a href="https://syed-m-tayyab-portfolio.netlify.app/" target="_blank" rel="noopener">Syed Muhammad Tayyab</a></span></div>
+</footer>
+
+<!-- ============ CART DRAWER + TOAST ============ -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag">
+  <div class="dh"><h3>Your bag</h3><button id="closeD" aria-label="Close bag">×</button></div>
+  <div class="dl" id="dl"></div>
+  <div class="df">
+    <div class="offer"><input id="coupon" placeholder="Coupon code" aria-label="Coupon code" autocomplete="off"><button id="applyOffer">Apply</button></div>
+    <p class="cmsg" id="couponMessage" role="status">CRAVE10 takes 10% off from Rs. 1,000.</p>
+    <label class="mem"><input id="member" type="checkbox"> CRAVE member, extra 5% off</label>
+    <div class="s"><span>Subtotal</span><span id="subtotal"></span></div>
+    <div class="s"><span>Discount</span><span id="discount"></span></div>
+    <div class="t"><span>Total</span><span id="total"></span></div><button class="pill y" id="checkoutBtn">Place order</button>
+    <p class="cmsg err" id="checkoutMessage" role="status"></p>
+  </div>
+</aside>
+<div class="toast" id="toast"><i>✓</i><span id="tmsg"></span></div>
+
+<script src="js/app.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
